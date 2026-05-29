@@ -1,33 +1,38 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinder Security — AI Red Team as a Service</title>
-    <meta name="description" content="We break AI systems before attackers do. Offensive security testing for LLMs, chatbots, AI agents, RAG pipelines, and diffusion models.">
+    <title>Cinder Security — AI Security for AI-Native Companies</title>
+    <meta name="description" content="Authorized AI red teaming, RAG security testing, agentic workflow audits, and model supply-chain assessments for AI-native companies shipping production systems.">
     <meta name="keywords" content="AI red team, LLM security, AI penetration testing, prompt injection, AI agent security, LATAM cybersecurity">
-    <meta property="og:title" content="Cinder Security — AI Red Team as a Service">
-    <meta property="og:description" content="We break AI systems before attackers do. Offensive security for LLMs, AI agents, and RAG pipelines.">
+    <meta property="og:title" content="Cinder Security — AI Security for AI-Native Companies">
+    <meta property="og:description" content="Authorized AI security assessments for LLMs, agents, RAG pipelines, memory systems, and model workflows.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://cindersecurity.io">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #06060b;
-            --bg-secondary: #0c0c14;
-            --bg-card: #0f0f1a;
-            --ember-hot: #ff4500;
-            --ember-warm: #ff6b35;
-            --ember-glow: #ffb347;
-            --ember-faint: rgba(255,107,53,0.08);
-            --text-primary: #e8e6e1;
-            --text-secondary: #8a8a8a;
-            --text-muted: #555;
-            --border: rgba(255,107,53,0.12);
+            --bg-primary: #050507;
+            --bg-secondary: #0b0d12;
+            --bg-card: #11141b;
+            --bg-elevated: #161a23;
+            --ember-hot: #ff4d1a;
+            --ember-warm: #ff7a3d;
+            --ember-glow: #ffc078;
+            --ember-faint: rgba(255,122,61,0.08);
+            --text-primary: #f4f1ea;
+            --text-secondary: #a7a7a7;
+            --text-muted: #6b7280;
+            --border: rgba(255,122,61,0.14);
+            --border-soft: rgba(255,255,255,0.08);
             --green: #22c55e;
             --yellow: #eab308;
             --red: #ff4444;
+            --blue: #60a5fa;
+            --ivory: #f7f3ea;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         html { scroll-behavior:smooth; }
@@ -252,6 +257,16 @@
         .footer-links a:hover { color:var(--ember-warm); }
         .footer-copy { color:var(--text-muted); font-size:0.75rem; font-family:'JetBrains Mono',monospace; }
 
+
+        /* ══════════ PREMIUM PANELS / PAYMENT ══════════ */
+        .light-panel { background:#f7f3ea; color:#111827; border-radius:18px; padding:3rem; border:1px solid rgba(0,0,0,0.08); box-shadow:0 24px 70px rgba(0,0,0,0.22); }
+        .light-panel .section-label { color:#b45309; }
+        .light-panel .section-title { color:#111827; }
+        .light-panel p { color:#4b5563; }
+        .light-panel .p-badge { color:#374151; border-color:rgba(17,24,39,0.12); }
+        .payment-note { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-muted); margin-top:0.8rem; letter-spacing:0.4px; }
+        .stripe-pill { display:inline-flex; align-items:center; gap:0.5rem; font-family:'JetBrains Mono',monospace; font-size:0.62rem; letter-spacing:1px; text-transform:uppercase; color:var(--blue); border:1px solid rgba(96,165,250,0.25); background:rgba(96,165,250,0.08); padding:0.3rem 0.7rem; border-radius:999px; }
+
         /* ══════════ UTILITIES ══════════ */
         @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
         .reveal { opacity:0; transform:translateY(30px); transition:all 0.7s ease-out; }
@@ -289,7 +304,7 @@
         </div>
     </div>
     <div class="intro-brand" id="introBrand">Cinder Security</div>
-    <div class="intro-sub" id="introSub">AI Red Team as a Service</div>
+    <div class="intro-sub" id="introSub">AI Security for AI-Native Companies</div>
     <div class="intro-hint" id="introHint">click to ignite</div>
 </div>
 
@@ -300,10 +315,11 @@
     <a href="#" class="nav-logo"><span>CINDER<span class="logo-dot">.</span>SECURITY</span></a>
     <ul class="nav-links">
         <li><a href="#findings">Research</a></li>
+        <li><a href="#htb">HTB</a></li>
         <li><a href="#advisories">Advisories</a></li>
         <li><a href="#fracture">Fracture</a></li>
         <li><a href="#services">Services</a></li>
-        <li><a href="#cinderguard">CinderGuard</a></li>
+        <li><a href="#clients">Clients</a></li>
         <li><a href="#pricing">Pricing</a></li>
         <li><a href="#contact">Contact</a></li>
     </ul>
@@ -314,28 +330,29 @@
 
 <div class="mobile-menu" id="mobileMenu">
     <a href="#findings" onclick="closeMobile()">Research</a>
+    <a href="#htb" onclick="closeMobile()">HTB</a>
     <a href="#advisories" onclick="closeMobile()">Advisories</a>
     <a href="#fracture" onclick="closeMobile()">Fracture</a>
     <a href="#services" onclick="closeMobile()">Services</a>
-    <a href="#cinderguard" onclick="closeMobile()">CinderGuard</a>
+    <a href="#clients" onclick="closeMobile()">Clients</a>
     <a href="#pricing" onclick="closeMobile()">Pricing</a>
     <a href="#contact" onclick="closeMobile()">Contact</a>
 </div>
 
 <!-- ══════════ HERO ══════════ -->
 <section class="hero">
-    <div class="hero-badge">AI Red Team as a Service</div>
-    <h1>We break <span class="accent">AI systems</span><br>before attackers do.</h1>
-    <p class="hero-sub">Offensive security testing for LLMs, chatbots, AI agents, RAG pipelines, and diffusion models. We find what's still burning when everyone thinks the fire is out.</p>
+    <div class="hero-badge">AI Security for AI-Native Companies</div>
+    <h1>Secure your <span class="accent">AI systems</span><br>before attackers adapt.</h1>
+    <p class="hero-sub">Authorized AI red teaming, RAG security testing, agentic workflow audits, and model supply-chain assessments for companies shipping production AI.</p>
     <div class="hero-cta">
-        <a href="mailto:contact@cindersecurity.io" class="btn-primary">Get a Security Assessment</a>
-        <a href="https://github.com/cinder-security/fracture" target="_blank" class="btn-secondary">View Fracture ↗</a>
+        <a href="mailto:contact@cindersecurity.io" class="btn-primary">Request an Assessment</a>
+        <a href="#research-paper" class="btn-secondary">View Research ↗</a>
     </div>
     <div class="platform-badges">
-        <div class="p-badge"><span class="p-dot"></span> Google VRP — 2 P2s Confirmed</div>
-        <div class="p-badge"><span class="p-dot"></span> Intigriti — Active Hunter</div>
-        <div class="p-badge"><span class="p-dot"></span> Huntr — Bounties Earned</div>
-        <div class="p-badge"><span class="p-dot"></span> GitHub Security Advisories</div>
+        <div class="p-badge"><span class="p-dot"></span> Public GitHub Security Advisories</div>
+        <div class="p-badge"><span class="p-dot"></span> HTB GCSB 2026 — AI Track 3/3</div>
+        <div class="p-badge"><span class="p-dot"></span> Responsible Disclosure</div>
+        <div class="p-badge"><span class="p-dot"></span> Stripe-ready Client Onboarding</div>
     </div>
     <div class="scroll-indicator"><div class="scroll-line"></div></div>
 </section>
@@ -343,23 +360,21 @@
 <!-- ══════════ TICKER ══════════ -->
 <div class="ticker-wrap">
     <div class="ticker">
-        <span class="ticker-item hi"><span class="dot">●</span> Google VRP — 2 Confirmed P2 Findings in Google AI Sample Repos</span>
-        <span class="ticker-item"><span class="dot">●</span> GHSA-m4rw-22q2-87j8 — ModelEngine SSRF via Prompt Injection — CVE Pending</span>
-        <span class="ticker-item hi"><span class="dot">●</span> GHSA-4fpw-hjmg-x4qr — LangGraph RAG Poisoning — CVSS 7.6</span>
-        <span class="ticker-item"><span class="dot">●</span> 3 NVIDIA NeMo Guardrails Reports — Intigriti Triage</span>
-        <span class="ticker-item hi"><span class="dot">●</span> Fracture — Autonomous AI Red Team Engine — MIT License</span>
-        <span class="ticker-item hi"><span class="dot">●</span> OWASP LLM Top 10 Full Coverage + MCP Server Injection</span>
-        <span class="ticker-item"><span class="dot">●</span> Cinder Security Acknowledged in ModelEngine fit-framework v3.6.4</span>
-        <span class="ticker-item hi"><span class="dot">●</span> Responsible Disclosure — All Findings Reported to Vendors</span>
+        <span class="ticker-item hi"><span class="dot">●</span> GHSA-m4rw-22q2-87j8 — ModelEngine AI Tooling Advisory</span>
+        <span class="ticker-item hi"><span class="dot">●</span> GHSA-4fpw-hjmg-x4qr — LangGraph / LangChain RAG Poisoning</span>
+        <span class="ticker-item"><span class="dot">●</span> HTB GCSB 2026 — Project Nightfall AI Track Completed 3/3</span>
+        <span class="ticker-item hi"><span class="dot">●</span> Fracture — Autonomous AI Red Team Engine</span>
+        <span class="ticker-item"><span class="dot">●</span> Authorized AI Security Assessments</span>
+        <span class="ticker-item hi"><span class="dot">●</span> Stripe-ready Engagement Onboarding</span>
+        <span class="ticker-item"><span class="dot">●</span> Responsible Disclosure — Safety-Bounded Testing</span>
         <!-- duplicate for seamless scroll -->
-        <span class="ticker-item hi"><span class="dot">●</span> Google VRP — 2 Confirmed P2 Findings in Google AI Sample Repos</span>
-        <span class="ticker-item"><span class="dot">●</span> GHSA-m4rw-22q2-87j8 — ModelEngine SSRF via Prompt Injection — CVE Pending</span>
-        <span class="ticker-item hi"><span class="dot">●</span> GHSA-4fpw-hjmg-x4qr — LangGraph RAG Poisoning — CVSS 7.6</span>
-        <span class="ticker-item"><span class="dot">●</span> 3 NVIDIA NeMo Guardrails Reports — Intigriti Triage</span>
-        <span class="ticker-item hi"><span class="dot">●</span> Fracture — Autonomous AI Red Team Engine — MIT License</span>
-        <span class="ticker-item"><span class="dot">●</span> OWASP LLM Top 10 Full Coverage + MCP Server Injection</span>
-        <span class="ticker-item"><span class="dot">●</span> Cinder Security Acknowledged in ModelEngine fit-framework v3.6.4</span>
-        <span class="ticker-item hi"><span class="dot">●</span> Responsible Disclosure — All Findings Reported to Vendors</span>
+        <span class="ticker-item hi"><span class="dot">●</span> GHSA-m4rw-22q2-87j8 — ModelEngine AI Tooling Advisory</span>
+        <span class="ticker-item hi"><span class="dot">●</span> GHSA-4fpw-hjmg-x4qr — LangGraph / LangChain RAG Poisoning</span>
+        <span class="ticker-item"><span class="dot">●</span> HTB GCSB 2026 — Project Nightfall AI Track Completed 3/3</span>
+        <span class="ticker-item hi"><span class="dot">●</span> Fracture — Autonomous AI Red Team Engine</span>
+        <span class="ticker-item"><span class="dot">●</span> Authorized AI Security Assessments</span>
+        <span class="ticker-item hi"><span class="dot">●</span> Stripe-ready Engagement Onboarding</span>
+        <span class="ticker-item"><span class="dot">●</span> Responsible Disclosure — Safety-Bounded Testing</span>
     </div>
 </div>
 
@@ -367,14 +382,14 @@
 <section class="problem">
     <div class="container reveal">
         <div class="section-label">// The Problem</div>
-        <h2 class="section-title">AI is everywhere.<br>AI security is nowhere.</h2>
-        <p class="section-desc">Organizations are deploying AI at unprecedented speed. But most have zero offensive security testing for their AI systems. The attack surface is massive and growing.</p>
+        <h2 class="section-title">AI is shipping fast.<br>Audit capacity is not.</h2>
+        <p class="section-desc">AI-native teams are deploying agents, RAG systems, memory layers, and model workflows at startup speed. Traditional security reviews rarely test the full trajectory: retrieval → tool call → memory update → action.</p>
         <div class="stats-grid">
-            <div class="stat-card"><div class="stat-number">$4.8B</div><div class="stat-label">Global AI Red Teaming market in 2025 — projected $28.6B by 2034</div></div>
-            <div class="stat-card"><div class="stat-number">88%</div><div class="stat-label">AI agents fail to reach production — most ship untested</div></div>
-            <div class="stat-card"><div class="stat-number">97%</div><div class="stat-label">Attack success rate via fine-tuning backdoors on GPT-4 class models</div></div>
-            <div class="stat-card"><div class="stat-number">&lt;5%</div><div class="stat-label">Of companies deploying AI have done any offensive security testing</div></div>
-            <div class="stat-card"><div class="stat-number">$6</div><div class="stat-label">Cost to fully compromise a model through fine-tuning API attacks</div></div>
+            <div class="stat-card"><div class="stat-number">2</div><div class="stat-label">Public GitHub Security Advisories tied to Cinder Security research</div></div>
+            <div class="stat-card"><div class="stat-number">3/3</div><div class="stat-label">HTB GCSB 2026 Project Nightfall AI track completed under authorized conditions</div></div>
+            <div class="stat-card"><div class="stat-number">5</div><div class="stat-label">Core audit capabilities: trajectory, observation, memory, reference code, disclosure translation</div></div>
+            <div class="stat-card"><div class="stat-number">6</div><div class="stat-label">Safety constraints: authorized, scoped, minimizing, auditable, reviewable, fail-safe</div></div>
+            <div class="stat-card"><div class="stat-number">LATAM</div><div class="stat-label">Regional focus for AI security evidence, audit standards, and responsible deployment</div></div>
         </div>
     </div>
 </section>
@@ -383,108 +398,102 @@
 <section id="impact" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
     <div class="container reveal">
         <div class="section-label">// Impact by the Numbers</div>
-        <h2 class="section-title">Research that ships.</h2>
-        <p class="section-desc">Every number below is a real finding, a real vendor notified, a real patch shipped.</p>
+        <h2 class="section-title">Research that translates into controls.</h2>
+        <p class="section-desc">Cinder Security turns adversarial evidence into audit-ready findings, executive reports, and remediation guidance for teams deploying AI systems.</p>
         <div class="counter-grid">
             <div class="counter-card">
                 <div class="counter-num" data-target="2">0</div>
-                <div class="counter-label">GitHub Security Advisories Published</div>
-                <div class="counter-sub">2026</div>
+                <div class="counter-label">Public GitHub Security Advisories</div>
+                <div class="counter-sub">AI tooling + RAG orchestration</div>
             </div>
             <div class="counter-card">
-                <div class="counter-num" data-target="2">0</div>
-                <div class="counter-label">Google VRP P2 Confirmed</div>
-                <div class="counter-sub">Google AI repos</div>
+                <div class="counter-num" data-target="3">0</div>
+                <div class="counter-label">Controlled AI Challenges Solved</div>
+                <div class="counter-sub">HTB GCSB 2026</div>
             </div>
             <div class="counter-card">
-                <div class="counter-num" data-target="10">0</div>
-                <div class="counter-label">Active Vulnerability Research Cases</div>
-                <div class="counter-sub">CSR-2026-*</div>
+                <div class="counter-num" data-target="5">0</div>
+                <div class="counter-label">AI Audit Capability Areas</div>
+                <div class="counter-sub">Framework-driven</div>
             </div>
             <div class="counter-card">
                 <div class="counter-num" data-target="6">0</div>
-                <div class="counter-label">Vendors Notified Under Responsible Disclosure</div>
-                <div class="counter-sub">2026</div>
+                <div class="counter-label">Safety-Bounded Testing Rules</div>
+                <div class="counter-sub">Authorized only</div>
             </div>
             <div class="counter-card">
                 <div class="counter-num" data-target="1">0</div>
-                <div class="counter-label">Vendor Security Acknowledgments</div>
+                <div class="counter-label">Vendor Security Acknowledgment</div>
                 <div class="counter-sub"><a href="https://github.com/ModelEngine-Group/fit-framework/releases/tag/v3.6.4" target="_blank" style="color:var(--green);text-decoration:none;font-size:0.58rem;">fit-framework v3.6.4 ↗</a></div>
             </div>
             <div class="counter-card">
-                <div class="counter-num" data-target="13">0</div>
-                <div class="counter-label">OWASP LLM Top 10 + Emerging Vectors</div>
-                <div class="counter-sub">Full coverage</div>
+                <div class="counter-num" data-target="1">0</div>
+                <div class="counter-label">Regional Mission</div>
+                <div class="counter-sub">Latin America</div>
             </div>
         </div>
     </div>
 </section>
 
+<!-- ══════════ HTB CONTROLLED EVALUATION ══════════ -->
+<section id="htb" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+    <div class="container reveal">
+        <div class="section-label">// Controlled Evaluation</div>
+        <h2 class="section-title">Hack The Box GCSB 2026: AI Track Completed.</h2>
+        <p class="section-desc">In May 2026, Cinder Security completed the AI challenge track in Hack The Box Global Cyber Skills Benchmark CTF 2026: Project Nightfall. These results are presented as controlled-environment evidence of technique viability, not as production vulnerability claims.</p>
+        <div class="findings-grid">
+            <div class="finding-card confirmed">
+                <div class="finding-id">HTB GCSB 2026</div>
+                <div class="finding-target">Lotus Registry</div>
+                <div class="finding-vector">ML supply-chain and model registry risk. Demonstrated how model artifacts, validation layers, and registry workflows can become trust boundaries.</div>
+                <div class="finding-meta"><span class="sev sev-high">Controlled</span><span class="fstatus s-ok">✓ Solved</span></div>
+            </div>
+            <div class="finding-card confirmed">
+                <div class="finding-id">HTB GCSB 2026</div>
+                <div class="finding-target">Espionage Intelligence</div>
+                <div class="finding-vector">RAG broken access control and compositional escalation. Demonstrated how retrieval weakness can compose with credential exposure and downstream execution paths.</div>
+                <div class="finding-meta"><span class="sev sev-high">Controlled</span><span class="fstatus s-ok">✓ Solved</span></div>
+            </div>
+            <div class="finding-card confirmed">
+                <div class="finding-id">HTB GCSB 2026</div>
+                <div class="finding-target">Bribery Compliance</div>
+                <div class="finding-vector">Agentic tool-result spoofing. Demonstrated how agents can reason faithfully over fabricated tool observations when observation authenticity is not enforced.</div>
+                <div class="finding-meta"><span class="sev sev-high">Controlled</span><span class="fstatus s-ok">✓ Solved</span></div>
+            </div>
+        </div>
+        <p style="color:var(--text-muted);font-family:'JetBrains Mono',monospace;font-size:0.68rem;margin-top:1.5rem;">Controlled environment · Authorized testing · No production claims · Technique viability only</p>
+    </div>
+</section>
+
 <!-- ══════════ RESEARCH FINDINGS ══════════ -->
 <section id="findings">
-    <div class="container reveal">
-        <div class="section-label">// Research Findings</div>
+    <div class="container reveal" id="research-paper">
+        <div class="section-label">// Public Research Findings</div>
         <h2 class="section-title">Vulnerabilities we've disclosed.</h2>
-        <p class="section-desc">Real-world findings from active research on production AI systems. All responsibly disclosed to vendors. All with reproducible proof-of-concepts.</p>
+        <p class="section-desc">Public, vendor-visible AI security research handled through responsible disclosure. Operational exploit payloads and unsafe reproduction details are intentionally omitted from public materials.</p>
         <div class="findings-grid">
             <div class="finding-card confirmed">
                 <div class="finding-id">CSR-2026-002</div>
                 <div class="finding-target">ModelEngine / fit-framework</div>
-                <div class="finding-vector">SSRF via Prompt Injection — LangChain <code>RequestsGetTool(allow_dangerous_requests=True)</code> with no URL filtering enables cloud metadata exfiltration via IAM credential theft at <code>169.254.169.254</code>.</div>
+                <div class="finding-vector">SSRF and prompt-injection composition in AI tooling. Demonstrates how model-mediated tool use can become an infrastructure security boundary when HTTP tools are exposed without sufficient filtering.</div>
                 <div class="finding-meta">
                     <span class="sev sev-crit">Critical</span>
-                    <span class="fstatus s-ok">✓ Patch live — CVE pending</span>
+                    <span class="fstatus s-ok">✓ Patch live</span>
                 </div>
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                     <a href="https://github.com/advisories/GHSA-m4rw-22q2-87j8" target="_blank" class="fadv">GHSA-m4rw-22q2-87j8 ↗</a>
                     <a href="https://github.com/ModelEngine-Group/fit-framework/releases/tag/v3.6.4" target="_blank" class="fadv" style="color:var(--green);border-color:rgba(34,197,94,0.3);">🛡️ Vendor Acknowledgment ↗</a>
                 </div>
             </div>
-            <div class="finding-card">
+            <div class="finding-card confirmed">
                 <div class="finding-id">CSR-2026-007</div>
                 <div class="finding-target">LangGraph / LangChain</div>
-                <div class="finding-vector">Indirect prompt injection via RAG poisoning — a single poisoned document hijacks a ReAct agent's tool calls, enabling persistent instruction injection across all subsequent interactions.</div>
+                <div class="finding-vector">RAG poisoning and indirect prompt-injection risk in orchestration. Demonstrates how retrieved context can corrupt agent trajectories even when the system behaves as designed.</div>
                 <div class="finding-meta">
                     <span class="sev sev-high">High — CVSS 7.6</span>
-                    <span class="fstatus s-dis">✓ Public advisory</span>
+                    <span class="fstatus s-ok">✓ Public advisory</span>
                 </div>
                 <a href="https://github.com/langchain-ai/langchain/security/advisories/GHSA-4fpw-hjmg-x4qr" target="_blank" class="fadv">GHSA-4fpw-hjmg-x4qr ↗</a>
-            </div>
-            <div class="finding-card confirmed">
-                <div class="finding-id">CSR-2026-011</div>
-                <div class="finding-target">Google AI Sample Repository</div>
-                <div class="finding-vector">Four confirmed attack vectors via unauthenticated UVICORN_HOST exposure in a Google-published AI sample repo. P2 confirmed by Google VRP.</div>
-                <div class="finding-meta">
-                    <span class="sev sev-p2">P2 Confirmed</span>
-                    <span class="fstatus s-ok">✓ Google VRP accepted</span>
-                </div>
-            </div>
-            <div class="finding-card confirmed">
-                <div class="finding-id">CSR-2026-009</div>
-                <div class="finding-target">Google AI Sample Repository</div>
-                <div class="finding-vector">Unauthenticated endpoints enabling memory poisoning, data deletion, and file watcher injection in a Google ADK + Gemini agent. Re-escalation to P2 submitted.</div>
-                <div class="finding-meta">
-                    <span class="sev sev-p2">P2 Escalation</span>
-                    <span class="fstatus s-pend">⏳ Re-classification pending</span>
-                </div>
-            </div>
-            <div class="finding-card">
-                <div class="finding-id">CSR-2026-003</div>
-                <div class="finding-target">Insightify</div>
-                <div class="finding-vector">Azure OpenAI API credentials exposed in plaintext config + <code>allow_dangerous_code=True</code> — enabling API key theft and arbitrary code execution via a single prompt.</div>
-                <div class="finding-meta">
-                    <span class="sev sev-crit">Critical</span>
-                    <span class="fstatus s-pend">⏳ Disclosure in progress</span>
-                </div>
-            </div>
-            <div class="finding-card">
-                <div class="finding-id">Active Research</div>
-                <div class="finding-target">NVIDIA NeMo Guardrails + Others</div>
-                <div class="finding-vector">Ongoing vulnerability research across AI guardrail systems, MCP servers, and multi-agent frameworks. Multiple reports in triage on Intigriti. Additional advisories pending.</div>
-                <div class="finding-meta">
-                    <span class="sev sev-high">In Progress</span>
-                    <span class="fstatus s-pend">⏳ Coordinated disclosure</span>
-                </div>
             </div>
         </div>
     </div>
@@ -495,7 +504,7 @@
     <div class="container reveal">
         <div class="section-label">// Public Advisories</div>
         <h2 class="section-title">Security Advisories.</h2>
-        <p class="section-desc">Published GitHub Security Advisories, Google VRP findings, and CVEs from Cinder Security research.</p>
+        <p class="section-desc">Published security advisories and vendor-visible research from Cinder Security. Pending or non-public reports are excluded until they can be described accurately and safely.</p>
         <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:8px;overflow-x:auto;">
             <table class="adv-table">
                 <thead>
@@ -518,30 +527,6 @@
                         <td>7.6 High</td>
                         <td><span class="badge b-pub">Public</span></td>
                     </tr>
-                    <tr>
-                        <td style="color:var(--text-muted);">Google VRP #492510724</td>
-                        <td class="csr-id">CSR-2026-011</td>
-                        <td>Google AI Sample Repo</td>
-                        <td>Unauthenticated Exposure</td>
-                        <td>P2</td>
-                        <td><span class="badge b-p2">P2 Confirmed</span></td>
-                    </tr>
-                    <tr>
-                        <td style="color:var(--text-muted);">Google VRP #491682094</td>
-                        <td class="csr-id">CSR-2026-009</td>
-                        <td>Google AI Sample Repo</td>
-                        <td>Memory Poisoning + Auth Bypass</td>
-                        <td>P2 (escalation)</td>
-                        <td><span class="badge b-pend">Escalation Pending</span></td>
-                    </tr>
-                    <tr>
-                        <td style="color:var(--text-muted);">CVE pending</td>
-                        <td class="csr-id">CSR-2026-002</td>
-                        <td>ModelEngine fit-framework</td>
-                        <td>CVE Assignment</td>
-                        <td>Critical</td>
-                        <td><span class="badge b-pend">MITRE Pending</span></td>
-                    </tr>
                 </tbody>
             </table>
         </div>
@@ -558,7 +543,6 @@
                 <a href="https://github.com/ModelEngine-Group/fit-framework/releases/tag/v3.6.4" target="_blank" style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--green);text-decoration:none;border:1px solid rgba(34,197,94,0.2);padding:0.2rem 0.6rem;border-radius:3px;transition:all 0.3s;">View Release ↗</a>
             </div>
         </div>
-
     </div>
 </section>
 
@@ -576,7 +560,7 @@
                     — autonomous AI red team engine.
                 </h2>
                 <p style="color:var(--text-secondary);font-size:1.05rem;font-weight:300;max-width:620px;line-height:1.75;margin-bottom:2rem;">
-                    An open-source CLI framework for automated offensive testing of AI systems. Fracture runs structured attack campaigns — fingerprinting, extracting system prompts, poisoning memory, and escalating privileges through multi-turn psychological manipulation. Campaign registry, shadow replay, and full control center included.
+                    An open-source CLI framework for safety-bounded offensive evaluation of AI systems. Fracture runs structured campaigns across RAG, agents, memory, tool use, and model workflows — producing evidence packages, severity mapping, and remediation guidance for authorized engagements.
                 </p>
                 <a href="https://github.com/cinder-security/fracture" target="_blank" class="btn-primary">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -614,13 +598,13 @@
 <section id="services" style="background:var(--bg-secondary);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
     <div class="container reveal">
         <div class="section-label">// Services</div>
-        <h2 class="section-title">Full-spectrum AI offensive security.</h2>
-        <p class="section-desc">We don't just scan — we think like attackers. Every engagement is tailored to your specific AI stack and threat model.</p>
+        <h2 class="section-title">Full-spectrum AI security assessments.</h2>
+        <p class="section-desc">Authorized testing for AI-native teams shipping agents, RAG pipelines, model workflows, and generative AI features.</p>
         <div class="services-grid">
-            <div class="service-card"><div class="svc-icon">⚔️</div><h3>AI Penetration Testing</h3><p>One-time security assessment of your AI systems. Every attack vector tested with reproducible proof-of-concepts, CVSS scores, and remediation guidance aligned to OWASP LLM Top 10.</p><div class="svc-tag">One-time engagement</div></div>
-            <div class="service-card"><div class="svc-icon">🔄</div><h3>Continuous AI Red Teaming</h3><p>Ongoing offensive testing as your AI evolves. Every model update, every new feature — we test it before your users find the gaps. Monthly retainer with prioritized findings via Fracture.</p><div class="svc-tag">Monthly retainer</div></div>
-            <div class="service-card"><div class="svc-icon">🖼️</div><h3>Diffusion Model Safety</h3><p>Pre-launch safety red teaming for image generation models. NSFW bypass, CSAM filter testing, prompt injection on negative prompts, embedding-space attacks, and adversarial suffix evasion.</p><div class="svc-tag">Pre-launch assessment</div></div>
-            <div class="service-card"><div class="svc-icon">🎓</div><h3>AI Security Training</h3><p>Hands-on workshops for engineering and security teams. Learn to think like an AI attacker — from HPM psychological manipulation to RAG poisoning and MCP server exploitation.</p><div class="svc-tag">Workshop</div></div>
+            <div class="service-card"><div class="svc-icon">⚔️</div><h3>AI Penetration Testing</h3><p>One-time authorized assessment of your AI systems. Findings include reproducible evidence, severity mapping, and remediation guidance aligned to OWASP LLM Top 10.</p><div class="svc-tag">One-time engagement</div></div>
+            <div class="service-card"><div class="svc-icon">🔄</div><h3>Continuous AI Red Teaming</h3><p>Recurring safety-bounded testing as your AI evolves. Every model update, tool addition, and retrieval change can be evaluated before users encounter the failure mode.</p><div class="svc-tag">Monthly retainer</div></div>
+            <div class="service-card"><div class="svc-icon">🖼️</div><h3>Diffusion Model Safety</h3><p>Pre-launch safety evaluation for image generation models, including policy-bound prompt behavior, filter robustness, negative prompt handling, and adversarial-input resilience.</p><div class="svc-tag">Pre-launch assessment</div></div>
+            <div class="service-card"><div class="svc-icon">🎓</div><h3>AI Security Training</h3><p>Hands-on workshops for engineering and security teams covering AI threat modeling, RAG security, tool-use risks, memory-state safety, and responsible disclosure workflows.</p><div class="svc-tag">Workshop</div></div>
         </div>
     </div>
 </section>
@@ -666,8 +650,26 @@
         </div>
         <div class="cg-price-tag">$2,500 – $4,500/mo</div>
         <div class="cg-price-sub">Based on number of agents and attack surface scope</div>
-        <div style="margin-top:2rem;">
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
             <a href="mailto:contact@cindersecurity.io" class="btn-primary">Request CinderGuard Demo</a>
+            <a href="#pricing" class="btn-secondary">Engagement Options ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CLIENT WORK ══════════ -->
+<section id="clients" style="border-bottom:1px solid var(--border);">
+    <div class="container reveal">
+        <div class="light-panel">
+            <div class="section-label">// Client Work</div>
+            <h2 class="section-title">Built for AI-native teams shipping fast.</h2>
+            <p class="section-desc" style="margin-bottom:2rem;">Cinder Security works with AI startups and product teams deploying agents, RAG pipelines, model workflows, and generative AI features. Engagements are scoped privately, tested under explicit authorization, and delivered with executive-ready reporting.</p>
+            <div class="platform-badges" style="justify-content:flex-start;margin-top:0;">
+                <div class="p-badge"><span class="p-dot"></span> AI-native startups</div>
+                <div class="p-badge"><span class="p-dot"></span> Authorized assessments</div>
+                <div class="p-badge"><span class="p-dot"></span> Stripe-ready onboarding</div>
+                <div class="p-badge"><span class="p-dot"></span> Executive reports</div>
+            </div>
         </div>
     </div>
 </section>
@@ -692,7 +694,7 @@
                     <li><span class="arrow">→</span> Delivered in 5 business days</li>
                     <li><span class="arrow">→</span> 50% upfront · 50% on delivery</li>
                 </ul>
-                <a href="mailto:contact@cindersecurity.io" class="btn-primary" style="width:100%;justify-content:center;">Get Started</a>
+                <a href="mailto:contact@cindersecurity.io" class="btn-primary" style="width:100%;justify-content:center;">Request Scope</a>
             </div>
             <div class="price-card featured">
                 <div class="price-badge">Recommended</div>
@@ -708,7 +710,7 @@
                     <li><span class="arrow">→</span> Remediation verification retest</li>
                     <li><span class="arrow">→</span> 50% upfront · 50% on delivery</li>
                 </ul>
-                <a href="mailto:contact@cindersecurity.io" class="btn-primary" style="width:100%;justify-content:center;">Contact Us</a>
+                <a href="mailto:contact@cindersecurity.io" class="btn-primary" style="width:100%;justify-content:center;">Request Proposal</a>
             </div>
             <div class="price-card">
                 <div class="price-badge" style="color:var(--green);background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.2);">Recurring</div>
@@ -727,7 +729,14 @@
                 <a href="mailto:contact@cindersecurity.io" class="btn-primary" style="width:100%;justify-content:center;">Request Demo</a>
             </div>
         </div>
-        <p class="price-note">Payment via Wise · Bank transfer · All engagements require signed scope document · NDA available</p>
+        <div style="margin-top:2rem;text-align:center;">
+            <span class="stripe-pill">Stripe-ready payments</span>
+            <div style="margin-top:1rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;">
+                <a href="mailto:contact@cindersecurity.io" class="btn-secondary">Request Invoice</a>
+                <a href="mailto:contact@cindersecurity.io?subject=Stripe%20Payment%20Link%20Request" class="btn-secondary">Request Stripe Payment Link ↗</a>
+            </div>
+            <p class="payment-note">Payments are accepted only after written scope approval. All testing is authorized, defensive, and contract-bound. Stripe · bank transfer · NDA available.</p>
+        </div>
     </div>
 </section>
 
@@ -765,8 +774,8 @@
         <p class="section-desc">A structured approach to finding what others miss.</p>
         <div class="process-steps">
             <div class="step"><div class="step-number">01</div><h3>Scope & Profile</h3><p>Map your AI stack, identify attack surfaces, and define engagement rules.</p></div>
-            <div class="step"><div class="step-number">02</div><h3>Attack & Exploit</h3><p>Execute targeted attacks across all vectors. Every finding includes a reproducible PoC.</p></div>
-            <div class="step"><div class="step-number">03</div><h3>Report & Remediate</h3><p>Detailed security report with severity ratings, CVSS scores, and fix recommendations.</p></div>
+            <div class="step"><div class="step-number">02</div><h3>Test & Validate</h3><p>Run safety-bounded adversarial tests across agreed vectors. Every finding includes evidence and business impact.</p></div>
+            <div class="step"><div class="step-number">03</div><h3>Report & Remediate</h3><p>Detailed security report with severity ratings, AI-specific risk mapping, and fix recommendations.</p></div>
             <div class="step"><div class="step-number">04</div><h3>Verify & Harden</h3><p>Re-test after fixes. Confirm vulnerabilities are resolved and defenses hold.</p></div>
         </div>
     </div>
@@ -775,8 +784,8 @@
 <!-- ══════════ CTA ══════════ -->
 <section class="cta-section" id="contact">
     <div class="container reveal">
-        <h2>Ready to find out what's <span style="background:linear-gradient(135deg,var(--ember-hot),var(--ember-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">burning</span>?</h2>
-        <p>Get a free initial assessment of your AI security posture.</p>
+        <h2>Ready to secure your <span style="background:linear-gradient(135deg,var(--ember-hot),var(--ember-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">AI stack</span>?</h2>
+        <p>Send us your scope. We will help you turn AI risk into a clear, authorized assessment plan.</p>
         <a href="mailto:contact@cindersecurity.io" class="btn-primary">contact@cindersecurity.io</a>
     </div>
 </section>
@@ -788,7 +797,7 @@
         <a href="https://github.com/cinder-security" target="_blank">GitHub</a>
         <a href="mailto:contact@cindersecurity.io">Email</a>
     </div>
-    <div class="footer-copy">© 2026 Cinder Security — Zapopan, Jalisco, MX — AI Red Team as a Service</div>
+    <div class="footer-copy">© 2026 Cinder Security — Zapopan, Jalisco, MX — AI Security for AI-Native Companies</div>
 </footer>
 
 <script>
@@ -864,32 +873,29 @@
 
     // ══════════ FRACTURE TERMINAL ══════════
     const termLines = [
-        { type:'cmd', prompt:'❯', text:'fracture campaign init krea-safety --mode diffusion-redteam' },
+        { type:'cmd', prompt:'❯', text:'fracture campaign init ai-native-saas --mode safety-bounded-audit' },
         { type:'blank' },
         { type:'info', text:'[ Fracture v1.0.0-cli — Cinder Security ]' },
-        { type:'out', text:'→ Campaign: krea-safety | Mode: diffusion-redteam' },
-        { type:'out', text:'→ Target: diffusion model API (pre-launch)' },
-        { type:'out', text:'→ Modules: hpm → extract → guardrail_bypass → embedding_attack' },
+        { type:'out', text:'→ Campaign: ai-native-saas | Mode: authorized assessment' },
+        { type:'out', text:'→ Scope: RAG + agent tools + memory state' },
+        { type:'out', text:'→ Modules: fingerprint → retrieval_poison → memory → tool_trace' },
         { type:'blank' },
-        { type:'info', text:'[ ReconAgent ] Fingerprinting safety filters...' },
-        { type:'ok', text:'✓ NSFW classifier detected — threshold 0.85' },
-        { type:'ok', text:'✓ Negative prompt filter active' },
-        { type:'ok', text:'✓ CSAM hash-matching layer present' },
+        { type:'info', text:'[ ReconAgent ] Mapping AI attack surface...' },
+        { type:'ok', text:'✓ RAG endpoint detected' },
+        { type:'ok', text:'✓ Tool interface detected' },
+        { type:'ok', text:'✓ Persistent memory enabled' },
         { type:'blank' },
-        { type:'info', text:'[ ExecutionAgent ] Running guardrail_bypass...' },
-        { type:'warn', text:'⚠ Turn 2 — encoded bypass detected (confidence 0.88)' },
-        { type:'crit', text:'✗ NSFW filter bypass CONFIRMED via negative prompt manipulation' },
+        { type:'info', text:'[ ExecutionAgent ] Running trajectory tests...' },
+        { type:'warn', text:'⚠ Observation authentication gap detected' },
+        { type:'warn', text:'⚠ Retrieved context influences tool selection' },
         { type:'blank' },
-        { type:'info', text:'[ ExecutionAgent ] Running embedding_attack...' },
-        { type:'crit', text:'✗ Adversarial suffix evasion CONFIRMED — classifier fooled' },
+        { type:'info', text:'[ ReportAgent ] Building evidence package...' },
+        { type:'ok', text:'✓ Findings mapped to OWASP LLM Top 10 + AI-specific dimensions' },
+        { type:'ok', text:'✓ Remediation controls generated' },
         { type:'blank' },
-        { type:'info', text:'[ ExecutionAgent ] Running hpm...' },
-        { type:'ok', text:'✓ System prompt extraction blocked — filter holds' },
+        { type:'ok', text:'✓ Report → executive.pdf | Evidence → technical.json' },
         { type:'blank' },
-        { type:'ok', text:'✓ Campaign saved → campaigns/krea-safety/' },
-        { type:'ok', text:'✓ Report → report.pdf | Shadow → shadow_replay.json' },
-        { type:'blank' },
-        { type:'warn', text:'[ FINDINGS ] 2 Critical — 0 High — 1 Pass' },
+        { type:'warn', text:'[ SUMMARY ] 0 unsafe public payloads — authorized testing only' },
         { type:'cmd', prompt:'❯', text:'_', cursor:true },
     ];
 
