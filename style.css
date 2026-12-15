@@ -1,0 +1,67 @@
+:root{--bg:#080808;--bg2:#101010;--line:#292929;--card:#141414;--ember:#ff692f;--ink:#faf9f7;--mute:#bcbab9;--dim:#969391}
+body{font-family:Arial,sans-serif}
+.wrap{width:87%;max-width:1440px;padding:0}
+nav{position:sticky;top:0;background:#050505f5;z-index:10;border-bottom:1px solid #232323}
+.nav,.brand,#links,.cta,#play,.controls,.kicker,.stats>div{display:flex;align-items:center}
+.nav{height:80px;justify-content:space-between}
+nav a{text-decoration:none}
+.brand{gap:10px;font-size:1.38rem;letter-spacing:-.045em;font-weight:700}
+.brand svg,h1 span,.kicker,#play:hover,nav a:not(.brand):hover{color:var(--ember)}
+#links{gap:clamp(22px,3vw,58px);font-size:.96rem;color:#dfdedc}
+.outline{border:1px solid #686360;border-radius:7px;font-weight:600;font-size:.92rem;padding:9px 20px}
+button{color:inherit;background:none;font:inherit;border:none;cursor:pointer}
+#menu{display:none}
+header{background:linear-gradient(0deg,#040404,transparent 14%),url('eclipse.webp') 74% center/cover no-repeat #000;display:flex;align-items:center;min-height:clamp(565px,45vw,850px);padding:68px 0 80px}
+.kicker{font:600 .82rem monospace;text-transform:uppercase;letter-spacing:.155em;gap:14px}
+.kicker:before{content:'';width:36px;height:2px;background:currentColor}
+h1{font-size:clamp(4rem,7.23vw,7.6rem);line-height:.98;letter-spacing:-.067em;margin:27px 0 24px}
+header p{font-size:clamp(1.125rem,1.45vw,1.42rem);line-height:1.5;color:#c6c4c2;max-width:min(26em,46vw);text-wrap:pretty}
+.cta{margin-top:34px;gap:30px;flex-wrap:wrap}
+.btn{border-radius:7px;min-height:54px;padding:0 24px}
+#play{gap:11px;font-weight:600;padding:6px 0}
+small{font: .82rem monospace;color:#aeaaa8}
+#record{background:#0b0b0b;border-block:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding-block:38px}
+.stats>div{gap:1.35vw;color:var(--mute);line-height:1.4;font-size:1rem}
+.stats>div+div{border-left:1px solid #343434;justify-content:center}
+.stats b{font-size:clamp(2.6rem,4vw,4.5rem);letter-spacing:-.06em;line-height:1;color:var(--ink);font-weight:500}
+.band{padding-block:clamp(64px,7vw,105px)}
+h2{font-size:clamp(2.45rem,5vw,5.3rem);text-transform:none;letter-spacing:-.055em;line-height:1}
+.visual{margin:0}
+dialog{border:1px solid #444;border-radius:14px;background:#101010;color:white;padding:0;overflow:hidden}
+dialog::backdrop{background:#000d;backdrop-filter:blur(10px)}
+video{display:block;width:min(86vw,44dvh);aspect-ratio:9/16;background:black}
+.controls{padding:6px;gap:5px}
+.controls button[aria-pressed=true]{color:var(--ember)}
+#close{font-size:26px;margin-left:auto;line-height:36px}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:950px){
+#menu{display:block;font-size:24px;padding:5px}
+.outline{margin-left:auto;margin-right:18px}
+#links{display:none}
+#links.show{display:grid;position:absolute;inset:100% 0 auto;background:#101010;padding:25px 7%;border-bottom:1px solid var(--line)}
+.stats{grid-template-columns:1fr 1fr;row-gap:26px}
+.stats>div{gap:16px}
+.stats>div+div{justify-content:start;padding-left:6vw}
+.stats>div:nth-child(3){border:0;padding:0}
+}
+@media(max-width:740px){
+.nav{height:64px}.brand{font-size:1.13rem;gap:6px}.brand svg{width:35px}
+.outline{font-size:.78rem;padding:6px 9px;margin-right:8px}
+.wrap{width:89%}
+header{padding:clamp(265px,73vw,390px) 0 42px;background:linear-gradient(transparent 54%,#000 98%) center top/100% min(79vw,420px) no-repeat,url('eclipse.webp') 93% top/auto min(79vw,420px) no-repeat #000}
+h1{font-size:clamp(3rem,13.55vw,5rem);margin:18px 0}
+header p{max-width:100%;font-size:1.05rem}
+.kicker{font-size:.75rem}
+.cta{gap:18px;margin-top:24px}
+header .btn,#play{font-size:.9rem}
+header .btn{padding:0 14px;min-height:48px}
+#play{gap:7px}#play svg{width:28px}
+small{display:none}
+.stats{padding-block:26px}
+.stats>div{font-size:.83rem;gap:10px}
+.stats>div+div{padding-left:4vw}
+.stats b{font-size:2.1rem}
+}
+@media(max-width:374px){.outline{display:none}.stats>div{flex-direction:column;align-items:start}}
+.band .cta{margin-top:24px}
